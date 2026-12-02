@@ -1,0 +1,469 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+
+button {
+    background: linear-gradient(45deg, #ff69b4, #a855f7);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink: #ffb8dc;
+    --purple: #cbb4ff;
+    --white: #fff7ff;
+    --muted: #d8c6e4;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--white);
+
+    background:
+        radial-gradient(ellipse at 18% 12%, #57336d, transparent 37%),
+        radial-gradient(ellipse at 84% 78%, #51264f, transparent 35%),
+        linear-gradient(135deg, #1a1029, #302044, #21132f);
+}
+
+/* BACKGROUND */
+
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.glow {
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.25;
+    animation: drift 12s infinite alternate;
+}
+
+.glow-one {
+    background: #ff79c6;
+    top: -100px;
+    left: -80px;
+}
+
+.glow-two {
+    background: #9c7bff;
+    bottom: -130px;
+    right: -60px;
+    animation-delay: -5s;
+}
+
+/* SCREENS */
+
+.screen {
+    display: none;
+    min-height: 100vh;
+    padding: 35px 22px 80px;
+    text-align: center;
+    animation: screenIn 0.8s ease both;
+}
+
+.screen.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* WELCOME SCREEN */
+
+.welcome-card {
+    width: min(100%, 510px);
+    padding: 55px 30px 40px;
+
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 35px;
+
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(18px);
+
+    box-shadow: 0 25px 90px rgba(0,0,0,0.3);
+
+    animation: cardFloat 4s ease-in-out infinite;
+}
+
+.subtitle {
+    color: var(--pink);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.heart {
+    font-size: 55px;
+    color: var(--pink);
+    margin: 20px 0;
+    animation: heartbeat 1.5s infinite;
+    text-shadow: 0 0 25px #ff8acb;
+}
+
+h1, h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+}
+
+h1 {
+    font-size: clamp(55px, 10vw, 85px);
+    margin-bottom: 20px;
+}
+
+h1 span, h2 span {
+    color: var(--pink);
+    font-style: italic;
+}
+
+.welcome-text {
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 330px;
+    margin: auto auto 30px;
+}
+
+.small-text {
+    color: #bda9cb;
+    font-size: 12px;
+    margin-top: 22px;
+}
+
+/* BUTTONS */
+
+button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.3s ease;
+}
+
+#openSurprise,
+#heartParty {
+    padding: 16px 28px;
+    border-radius: 50px;
+    font-weight: 700;
+    color: #321c3d;
+
+    background: linear-gradient(
+        100deg,
+        #ffd0e9,
+        #d7c5ff
+    );
+
+    box-shadow: 0 9px 28px rgba(255,142,202,0.25);
+}
+
+#openSurprise:hover,
+#heartParty:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 35px rgba(255,142,202,0.4);
+}
+
+/* HEADINGS */
+
+h2 {
+    font-size: clamp(40px, 7vw, 65px);
+    line-height: 1.2;
+    margin: 15px 0 20px;
+}
+
+.message {
+    color: var(--muted);
+    line-height: 1.9;
+    max-width: 520px;
+    margin: 15px auto 25px;
+    min-height: 40px;
+}
+
+/* PHOTO FRAMES */
+
+.photo-frame {
+    position: relative;
+    width: min(75vw, 280px);
+    margin: 25px auto;
+
+    padding: 11px 11px 40px;
+
+    background: #fff7fb;
+
+    box-shadow: 0 18px 50px rgba(0,0,0,0.35);
+
+    transform: rotate(-3deg);
+    transition: 0.4s ease;
+}
+
+.photo-frame:hover {
+    transform: rotate(0deg) scale(1.05);
+}
+
+.photo-frame img {
+    display: block;
+    width: 100%;
+    height: 275px;
+    object-fit: cover;
+    background: linear-gradient(135deg, #d7b5d9, #f7c9df);
+}
+
+.photo-frame p {
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    width: 100%;
+
+    color: #78536f;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 15px;
+}
+
+.second-photo {
+    transform: rotate(3deg);
+}
+
+.second-photo:hover {
+    transform: rotate(0deg) scale(1.05);
+}
+
+.sweet-note {
+    color: #d8c4e3;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 18px;
+    margin: 15px 0;
+}
+
+/* REASONS CARDS */
+
+.reason-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    width: min(100%, 650px);
+    margin: 20px auto;
+}
+
+.reason-card {
+    padding: 23px 16px;
+    border-radius: 22px;
+
+    border: 1px solid rgba(255,255,255,0.14);
+    background: rgba(255,255,255,0.07);
+    backdrop-filter: blur(10px);
+
+    transition: 0.4s ease;
+    animation: cardFloat 5s ease-in-out infinite;
+}
+
+.reason-card:nth-child(even) {
+    animation-delay: -2s;
+}
+
+.reason-card:hover {
+    transform: translateY(-8px) rotate(-2deg);
+    background: rgba(255,255,255,0.14);
+}
+
+.reason-card span {
+    font-size: 30px;
+    color: var(--pink);
+}
+
+.reason-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    margin: 12px 0;
+}
+
+.reason-card p {
+    color: #d5c5df;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* NEXT BUTTONS */
+
+.next-btn {
+    background: transparent;
+    color: #ffd3ec;
+    padding: 15px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.next-btn:hover {
+    transform: translateX(6px);
+}
+
+/* FINAL SCREEN */
+
+.big-heart {
+    font-size: 75px;
+    color: #ff9bce;
+    margin: 20px 0;
+    animation: heartbeat 1.2s infinite;
+    text-shadow: 0 0 35px rgba(255,113,190,0.7);
+}
+
+.final-content {
+    max-width: 600px;
+    position: relative;
+    z-index: 2;
+}
+
+.final-message {
+    color: #e2d2eb;
+    line-height: 2;
+    margin: 20px auto;
+    max-width: 490px;
+}
+
+.signature {
+    color: var(--pink);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    margin: 25px 0;
+}
+
+#heartCounter {
+    min-height: 25px;
+    color: #ffd6eb;
+    margin-top: 15px;
+}
+
+#restart {
+    display: block;
+    margin: 20px auto;
+    color: #c9b6d6;
+    background: transparent;
+    font-size: 13px;
+}
+
+/* FLOATING HEARTS */
+
+#heartRain {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.rain-heart {
+    position: absolute;
+    top: -40px;
+    animation: fall linear forwards;
+    text-shadow: 0 0 15px rgba(255,147,208,0.6);
+}
+
+/* ANIMATIONS */
+
+@keyframes screenIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    14% {
+        transform: scale(1.2);
+    }
+
+    28% {
+        transform: scale(1);
+    }
+
+    42% {
+        transform: scale(1.12);
+    }
+}
+
+@keyframes cardFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+@keyframes drift {
+    to {
+        transform: translate(70px, 45px) scale(1.2);
+    }
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(480deg);
+        opacity: 0;
+    }
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 560px) {
+
+    .screen {
+        padding: 25px 18px 75px;
+    }
+
+    .welcome-card {
+        padding: 45px 22px 35px;
+    }
+
+    .reason-container {
+        gap: 10px;
+    }
+
+    .reason-card {
+        padding: 17px 12px;
+    }
+
+    .reason-card p {
+        font-size: 12px;
+    }
+
+    .photo-frame img {
+        height: 245px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Ava ♡</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<button onclick="playMusic()">🎵 Play Music</button>
+
+<body>
+    <audio id="backgroundMusic" loop>
+    <source src="WhatsApp Video 2026-12-01 at 4.20.58 PM (1).mp4" type="audio/mpeg">
+</audio>
+
+    <div class="background">
+        <div class="glow glow-one"></div>
+        <div class="glow glow-two"></div>
+        <div class="sparkles"></div>
+    </div>
+
+    <section class="screen welcome active" id="welcome">
+
+        <div class="welcome-card">
+
+            <p class="subtitle">A LITTLE SURPRISE FOR YOU</p>
+
+            <div class="heart">♡</div>
+
+            <h1>Hey, <span>Ava!</span></h1>
+
+            <p class="welcome-text">
+                Someone made a little corner
+                of the universe just for you.
+            </p>
+
+            <button id="openSurprise">
+                Open Your Surprise ♡
+            </button>
+
+            <p class="small-text">
+                Best opened with a happy heart ✨
+            </p>
+
+        </div>
+
+    </section>
+
+    <section class="screen story" id="story">
+
+        <p class="subtitle">JUST A LITTLE REMINDER</p>
+
+        <h2>
+            Some people make<br>
+            the world feel <span>softer.</span>
+        </h2>
+
+        <p id="typedMessage" class="message"></p>
+
+        <div class="photo-frame">
+
+            <img src="image.png" alt="Ava's first picture">
+
+            <p>A little ray of sunshine ♡</p>
+
+        </div>
+
+        <p class="sweet-note">
+            And you, Ava, are one of those people.
+        </p>
+
+        <button class="next-btn" data-next="memories">
+            There's more... →
+        </button>
+
+    </section>
+
+    <section class="screen memories" id="memories">
+
+        <p class="subtitle">THE AVA APPRECIATION CLUB</p>
+
+        <h2>
+            Reasons you're<br>
+            <span>one of a kind.</span>
+        </h2>
+
+        <p class="message">
+            A few tiny things that make you wonderfully you.
+        </p>
+
+        <div class="reason-container">
+
+            <div class="reason-card">
+                <span>☀️</span>
+                <h3>Your Sunshine</h3>
+                <p>You make ordinary days feel brighter.</p>
+            </div>
+
+            <div class="reason-card">
+                <span>🦋</span>
+                <h3>Your Energy</h3>
+                <p>You bring your own kind of magic everywhere.</p>
+            </div>
+
+            <div class="reason-card">
+                <span>♡</span>
+                <h3>Your Heart</h3>
+                <p>The world is lucky to have your kindness.</p>
+            </div>
+
+            <div class="reason-card">
+                <span>✧</span>
+                <h3>Simply You</h3>
+                <p>You're special simply because you're you.</p>
+            </div>
+
+        </div>
+
+        <div class="photo-frame second-photo">
+
+            <img src="WhatsApp Image 2026-12-01 at 3.56.14 PM.jpeg" alt="Ava's second picture">
+
+            <p>Never stop being you ♡</p>
+
+        </div>
+
+        <button class="next-btn" data-next="final">
+            One last thing... →
+        </button>
+
+    </section>
+
+    <section class="screen final" id="final">
+
+        <div class="final-content">
+
+            <p class="subtitle">
+                A LITTLE MESSAGE JUST FOR YOU
+            </p>
+
+            <div class="big-heart">♥️</div>
+
+            <h2>
+                So lucky to have<br>
+                <span>you, Ava.</span>
+            </h2>
+
+            <p class="final-message">
+                Thank you for being you.
+
+                I hope life gives you a million
+                reasons to smile, beautiful
+                adventures to remember, and
+                all the happiness your heart
+                can hold.
+            </p>
+
+            <h3 class="signature">
+                With lots of love, always ♡
+            </h3>
+
+            <button id="heartParty">
+                Send Ava a Million Hearts 💗
+            </button>
+
+            <div id="heartCounter"></div>
+
+            <button id="restart">
+                Replay the Surprise ↺
+            </button>
+
+        </div>
+
+        <div id="heartRain"></div>
+
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+</html
